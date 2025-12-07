@@ -1,0 +1,409 @@
+:root {
+      --bg: #0d1117;
+      --panel: #131a25;
+      --panel-2: #0f1520;
+      --text: #e8ecf1;
+      --muted: #99a5bb;
+      --accent: #6aa6ff;
+      --accent-2: #4ade80;
+      --danger: #ff6a6a;
+      --gold: #ffd86b;
+      --sq-light: #e8edf3;
+      --sq-dark: #9bb1c9;
+      --sel: #a7f3d066;
+      --hl: #ffd54a66;
+      --last: #6aa6ff55;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 800px at 70% -10%, #192033, #0e121b 60%, #0b0e15);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+      display: flex;
+      justify-content: center;
+      padding: 16px
+    }
+
+    .app {
+      width: min(1320px, 100%);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr 0.6fr;
+      gap: 16px;
+      transition: .25s
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid #20283a;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      padding: 14px
+    }
+
+    .board-wrap {
+      background: linear-gradient(180deg, #0d1220, #0a0f19);
+      border-radius: 16px;
+      border: 1px solid #20283f;
+      padding: 14px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px
+    }
+
+    .topbar,
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .3px
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #111827;
+      border: 1px solid #22304a;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 2px #2a3a5f
+    }
+
+    .logo svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .btn {
+      background: linear-gradient(180deg, #1b2236, #12192a);
+      border: 1px solid #27304a;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .btn:hover {
+      filter: brightness(1.07)
+    }
+
+    .btn.danger {
+      background: linear-gradient(180deg, #3b1c1c, #2a1414);
+      border-color: #4a2727
+    }
+
+    .btn.alt {
+      background: linear-gradient(180deg, #172a1e, #0f1f16);
+      border-color: #1f3a2a
+    }
+
+    .select {
+      background: #0e162a;
+      border: 1px solid #1f2944;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px
+    }
+
+    .board {
+      user-select: none;
+      width: min(82vh, 100%);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #222a3f;
+      box-shadow: inset 0 0 0 1px #222a3f, 0 20px 40px rgba(8, 10, 16, .5)
+    }
+
+    .grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      height: 100%;
+      width: 100%
+    }
+
+    .sq {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px
+    }
+
+    .sq.light {
+      background: var(--sq-light)
+    }
+
+    .sq.dark {
+      background: var(--sq-dark)
+    }
+
+    .sq.coord.file {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      font-size: 10px;
+      color: #1a2540;
+      font-weight: 800
+    }
+
+    .sq.coord.rank {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 10px;
+      color: #0a1428;
+      font-weight: 800
+    }
+
+    .piece {
+      width: 76%;
+      height: 76%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45))
+    }
+
+    .glyph {
+      font-size: clamp(34px, 5.6vw, 56px);
+      line-height: 1;
+      transform: translateY(-2px);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .25)
+    }
+
+    .white .glyph {
+      color: #eee0e0
+    }
+
+    .black .glyph {
+      color: #1f2433;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .08)
+    }
+
+    .sel {
+      outline: 3px solid var(--sel)
+    }
+
+    .target {
+      box-shadow: inset 0 0 0 3px var(--hl)
+    }
+
+    .lastmove {
+      box-shadow: inset 0 0 0 3px var(--last)
+    }
+
+    .clockbox {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .clock {
+      background: #0f1523;
+      border: 1px solid #1e2537;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center
+    }
+
+    .clock .label {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .clock .time {
+      font-size: 26px;
+      font-weight: 800;
+      margin-top: 4px
+    }
+
+    .clock.active {
+      outline: 2px solid var(--accent-2)
+    }
+
+    .eval {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      align-items: center;
+      gap: 10px
+    }
+
+    .bar {
+      height: 200px;
+      width: 20px;
+      border-radius: 20px;
+      background: #0f1423;
+      border: 1px solid #21283b;
+      position: relative;
+      overflow: hidden
+    }
+
+    .seg.white {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #e8ecf1
+    }
+
+    .seg.black {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      background: #0e1320
+    }
+
+    .move-list {
+      height: 220px;
+      overflow: auto;
+      border-radius: 10px;
+      background: #0f162a;
+      border: 1px solid #20283f;
+      padding: 8px
+    }
+
+    .moves {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr;
+      gap: 6px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .moves .num {
+      color: #9fb4d6
+    }
+
+    .sidebar .swatch {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #2a3350;
+      border-radius: 6px;
+      cursor: pointer
+    }
+
+    .tree {
+      height: 320px;
+      overflow: auto;
+      border: 1px solid #20283f;
+      padding: 8px;
+      border-radius: 10px;
+      background: #0f162a
+    }
+
+    summary {
+      cursor: pointer
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 12, .65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999
+    }
+
+    .modal .box {
+      background: #0e1320;
+      border: 1px solid #1e2537;
+      border-radius: 12px;
+      padding: 16px;
+      width: min(720px, 92%)
+    }
+
+    .modal h3 {
+      margin: 0 0 8px 0
+    }
+
+    /* Focus/Fullscreen chess-only */
+    .app.focus {
+      grid-template-columns: 1fr;
+      gap: 0
+    }
+
+    .app.focus .panel:not(.board-only) {
+      display: none
+    }
+
+    .app.focus .board-wrap {
+      border: none;
+      background: transparent;
+      padding: 0
+    }
+
+    .fullscreen-btn {
+      margin-left: 6px
+    }
+
+    /* Celebration overlay */
+    #celebrate {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      pointer-events: none
+    }
+
+    #celebrate .banner {
+      background: rgba(15, 20, 35, .95);
+      border: 2px solid #2d3e6a;
+      border-radius: 14px;
+      padding: 16px 24px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .45)
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      left: 0;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: .9;
+      animation: fall linear forwards
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0
+      }
+    }
