@@ -8,8 +8,8 @@
       --accent-2: #4ade80;
       --danger: #ff6a6a;
       --gold: #ffd86b;
-      --sq-light: #e8edf3;
-      --sq-dark: #9bb1c9;
+      --sq-light: #c2c2b8f6;
+      --sq-dark: #0860d3;
       --sel: #a7f3d066;
       --hl: #ffd54a66;
       --last: #6aa6ff55;
@@ -202,7 +202,8 @@
     }
 
     .white .glyph {
-      color: #eee0e0
+      color: #fffff0;
+      
     }
 
     .black .glyph {
